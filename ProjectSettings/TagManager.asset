@@ -17,9 +17,9 @@ TagManager:
   - Player
   - Ladders
   - Enemy
-  - 
-  - 
-  - 
+  - Hazards
+  - Bounce
+  - Exit
   - 
   - 
   - 
@@ -51,8 +51,17 @@ TagManager:
   - name: Ground
     uniqueID: 4171849441
     locked: 0
+  - name: Hazards
+    uniqueID: 1478406465
+    locked: 0
+  - name: Bounce
+    uniqueID: 2062678095
+    locked: 0
   - name: Enemy
     uniqueID: 450208069
+    locked: 0
+  - name: ExitDoor
+    uniqueID: 630607025
     locked: 0
   - name: Player
     uniqueID: 1268093157

@@ -3,24 +3,32 @@ using System.Collections;
 
 public class PlayerHealth : MonoBehaviour
 {
-    [Header("Health Settings")]
-    [SerializeField] private int maxHealth = 3;    
     
     [Header("Blink Settings")]
     [SerializeField] private float blinkDuration = 0.2f;
     [SerializeField] private Color blinkColor = Color.red;
 
     private SpriteRenderer spriteRenderer;
+    private Rigidbody2D rb;
 
 
-    private bool isVulnerable = true; 
-    private int currentHealth;
+    private bool isVulnerable = true;     
 
     void Start()
     {
-        currentHealth = maxHealth;
         spriteRenderer = transform.GetChild(0).GetChild(0).GetComponent<SpriteRenderer>();
+        rb = GetComponent<Rigidbody2D>();
     }
+
+
+    void Update()
+    {
+        if (rb.IsTouchingLayers(LayerMask.GetMask("Hazards")))
+        {
+            TakeDamage();
+        }
+    }
+
 
     /// <summary>
     /// Reduces the player's health by 1 and triggers the blinking effect if the player is vulnerable. 
@@ -30,10 +38,12 @@ public class PlayerHealth : MonoBehaviour
     {
         if (isVulnerable)
         {
-            currentHealth --;
-            if (currentHealth <= 0)
+            GameManager.Instance.PlayerLives--;
+            Debug.Log("Player Lives: " + GameManager.Instance.PlayerLives);              
+            if (GameManager.Instance.PlayerLives <= 0)
             {
-                //TODO: Implement die logic 
+                isVulnerable = false;
+                //TODO: Implement die logic GAME OVER
                 Debug.Log("Player has died");              
             }
             else
