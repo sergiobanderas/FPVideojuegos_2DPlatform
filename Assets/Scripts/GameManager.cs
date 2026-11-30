@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 public class GameManager : MonoBehaviour
 {
@@ -7,6 +8,11 @@ public class GameManager : MonoBehaviour
     //Singleton instance of the GameManager
     public static GameManager Instance { get; private set; }
     
+
+    [Header("Game HUD")]
+    [SerializeField] TextMeshProUGUI scoreText;
+    [SerializeField] TextMeshProUGUI livesText;
+
     
     private int score = 0;
     public int Score { get => score; set => score = value; }
@@ -26,5 +32,18 @@ public class GameManager : MonoBehaviour
             Destroy(gameObject);            
         }
     }
+
+    void Start()
+    {
+        RefreshGameHUD(); // Initial refresh of the HUD
+    }
+
+    public void RefreshGameHUD()
+    {
+        scoreText.text = Score.ToString("00000");
+        livesText.text = PlayerLives.ToString("0");        
+    }
+
+
 
 }

@@ -18,6 +18,8 @@ public class PlayerHealth : MonoBehaviour
     {
         spriteRenderer = transform.GetChild(0).GetChild(0).GetComponent<SpriteRenderer>();
         rb = GetComponent<Rigidbody2D>();
+
+        GameManager.Instance.RefreshGameHUD();
     }
 
 
@@ -39,6 +41,7 @@ public class PlayerHealth : MonoBehaviour
         if (isVulnerable)
         {
             GameManager.Instance.PlayerLives--;
+            GameManager.Instance.RefreshGameHUD(); // Update the HUD to reflect the new lives count
             Debug.Log("Player Lives: " + GameManager.Instance.PlayerLives);              
             if (GameManager.Instance.PlayerLives <= 0)
             {

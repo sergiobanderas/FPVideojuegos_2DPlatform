@@ -20,7 +20,7 @@ TagManager:
   - Hazards
   - Bounce
   - Exit
-  - 
+  - Coin
   - 
   - 
   - 
@@ -62,6 +62,9 @@ TagManager:
     locked: 0
   - name: ExitDoor
     uniqueID: 630607025
+    locked: 0
+  - name: Coin
+    uniqueID: 3520650177
     locked: 0
   - name: Player
     uniqueID: 1268093157
