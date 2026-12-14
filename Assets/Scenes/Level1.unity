@@ -32319,7 +32319,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5443650919874254737, guid: bc63ff5b080b8914787e19cf7177bd12, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6165213968274817423, guid: bc63ff5b080b8914787e19cf7177bd12, type: 3}
       propertyPath: AnimatedTarget
@@ -32407,6 +32407,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2426874678670607304, guid: 28e40192aac8b5a46bd26661ab79b715, type: 3}
+      propertyPath: orthographic size
+      value: 3.5
+      objectReference: {fileID: 0}
     - target: {fileID: 4143420095770547199, guid: 28e40192aac8b5a46bd26661ab79b715, type: 3}
       propertyPath: m_Name
       value: Main Camera
@@ -32507,6 +32511,10 @@ PrefabInstance:
     - target: {fileID: 4019478477887090440, guid: 593d45764fa7a6445bce4f768f1b6874, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 4557345863942977770, guid: 593d45764fa7a6445bce4f768f1b6874, type: 3}
+      propertyPath: m_Interpolate
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
